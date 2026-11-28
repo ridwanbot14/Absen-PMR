@@ -6,7 +6,7 @@
     <title>Formulir Surat Izin Ekstrakurikuler PMR</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Times New Roman fallback untuk surat -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Notifikasi Toast (Pengganti alert) -->
+    <!-- Notifikasi Toast -->
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- Header Resmi PMR -->
@@ -79,7 +79,6 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-4 text-center sm:text-left">
-                    <!-- Logo Perisai PMR Wira -->
                     <div class="bg-white p-1.5 rounded-2xl shadow-md flex-shrink-0 mx-auto sm:mx-0">
                         <img src="https://i.ibb.co.com/8gPNBC6s/LOGO-PMR-WIRA-1.png" alt="Logo PMR Wira" class="w-12 h-14 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/96x112/FFF200/D71920?text=PMR';">
                     </div>
@@ -102,30 +101,22 @@
     <!-- Konten Utama -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         
-        <!-- Pengaturan Tersembunyi (Hardcoded untuk SMK NEGERI 1 SUKOHARJO) -->
+        <!-- Pengaturan Tersembunyi -->
         <div class="hidden" aria-hidden="true">
             <input type="email" id="target-email" value="pmrwiraskorsa26@gmail.com">
             <input type="text" id="school-name" value="SMK NEGERI 1 SUKOHARJO">
-            <select id="send-method">
-                <option value="formsubmit" selected>formsubmit</option>
-            </select>
-            <input type="text" id="ejs-public-key" value="">
-            <input type="text" id="ejs-service-id" value="">
-            <input type="text" id="ejs-template-id" value="">
-            <input type="url" id="gas-webhook-url" value="">
         </div>
 
-        <!-- Layout 2 Kolom: Kiri Form Input, Kanan Live Preview Surat -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            <!-- KOLOM KIRI: FORMULIR ISIAN ANGGOTA (5 Kolom di layar besar) -->
+            <!-- KOLOM KIRI: FORMULIR -->
             <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <span class="w-2.5 h-6 bg-pmr-600 rounded-full"></span>
                         <h2 class="text-base sm:text-lg font-bold text-slate-800">Data Permohonan Izin</h2>
                     </div>
-                    <button type="button" onclick="resetForm()" class="text-xs font-medium text-slate-500 hover:text-pmr-600 transition">
+                    <button type="button" onclick="resetForm()" class="text-xs font-medium text-slate-500 hover:text-pmr-600 transition cursor-pointer">
                         Reset Form
                     </button>
                 </div>
@@ -144,7 +135,7 @@
                             1. Identitas
                         </button>
                         <button type="button" id="tab-step-2" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slate-50 text-slate-500 border border-slate-200 transition text-center cursor-pointer">
-                            2. Keterangan Izin
+                            2. Ket. Izin
                         </button>
                         <button type="button" id="tab-step-3" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slate-50 text-slate-500 border border-slate-200 transition text-center cursor-pointer">
                             3. TTD & Kirim
@@ -180,7 +171,7 @@
                         </div>
 
                         <div class="pt-3">
-                            <button type="button" id="btn-next-1" onclick="window.nextStep(1)" class="w-full py-3.5 px-5 bg-pmr-600 hover:bg-pmr-700 active:bg-pmr-800 text-white font-bold text-sm rounded-xl shadow-md shadow-pmr-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                            <button type="button" onclick="window.nextStep(1)" class="w-full py-3.5 px-5 bg-pmr-600 hover:bg-pmr-700 active:bg-pmr-800 text-white font-bold text-sm rounded-xl shadow-md shadow-pmr-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
                                 <span>Lanjut ke Keterangan Izin</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -221,13 +212,13 @@
                         </div>
 
                         <div class="pt-3 grid grid-cols-2 gap-3">
-                            <button type="button" id="btn-prev-2" onclick="window.goToStep(1)" class="py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl border border-slate-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <button type="button" onclick="window.goToStep(1)" class="py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl border border-slate-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                                 </svg>
                                 <span>Kembali</span>
                             </button>
-                            <button type="button" id="btn-next-2" onclick="window.nextStep(2)" class="py-3 px-4 bg-pmr-600 hover:bg-pmr-700 text-white font-bold text-sm rounded-xl shadow-md shadow-pmr-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <button type="button" onclick="window.nextStep(2)" class="py-3 px-4 bg-pmr-600 hover:bg-pmr-700 text-white font-bold text-sm rounded-xl shadow-md shadow-pmr-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer">
                                 <span>Lanjut TTD</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -263,7 +254,7 @@
 
                         <!-- Tombol Aksi Utama -->
                         <div class="pt-2 space-y-3">
-                            <button type="submit" id="btn-submit-email" class="w-full py-3.5 px-5 bg-pmr-600 hover:bg-pmr-700 active:bg-pmr-800 text-white font-bold text-sm rounded-xl shadow-md shadow-pmr-600/20 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
+                            <button type="submit" id="btn-submit-email" class="w-full py-3.5 px-5 bg-pmr-600 hover:bg-pmr-700 active:bg-pmr-800 text-white font-bold text-sm rounded-xl shadow-md shadow-pmr-600/20 flex items-center justify-center gap-2 transition transform active:scale-[0.99] cursor-pointer">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
                                 </svg>
@@ -271,7 +262,7 @@
                             </button>
 
                             <div class="grid grid-cols-3 gap-2">
-                                <button type="button" id="btn-prev-3" onclick="window.goToStep(2)" class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl border border-slate-300 flex items-center justify-center gap-1 transition cursor-pointer">
+                                <button type="button" onclick="window.goToStep(2)" class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl border border-slate-300 flex items-center justify-center gap-1 transition cursor-pointer">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                                     </svg>
@@ -297,7 +288,17 @@
                 </form>
             </div>
 
-            <!-- KOLOM KANAN: LIVE PREVIEW SURAT RESMI (7 Kolom di layar besar) -->
+            <!-- KOLOM KANAN: LIVE PREVIEW SURAT RESMI -->
             <div class="lg:col-span-7 flex flex-col">
                 <div class="flex items-center justify-between mb-3 px-1">
-                    <div class="fle
+                    <div class="flex items-center gap-2">
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pmr-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pmr-600"></span>
+                        </span>
+                        <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">Live Preview Surat Resmi</h3>
+                    </div>
+                    <span class="text-xs text-slate-500">Format Standar Administrasi PMR</span>
+                </div>
+
+                <div id="printable-letter" class="bg-white rounded-2xl shadow-md 
